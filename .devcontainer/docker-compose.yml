@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile.backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: /workspaces/${LOCAL_WORKSPACE_FOLDER_BASENAME:-hot-takes-tournament}/app.db
+      PYTHONPATH: /workspaces/${LOCAL_WORKSPACE_FOLDER_BASENAME:-hot-takes-tournament}/backend
+    volumes:
+      - ..:/workspaces/${LOCAL_WORKSPACE_FOLDER_BASENAME:-hot-takes-tournament}:cached
+    command: sleep infinity
